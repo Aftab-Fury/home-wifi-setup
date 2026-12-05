@@ -134,11 +134,11 @@ for iface in default_radio0 default_radio1; do
   uci set wireless.\${iface}.encryption='${ENCRYPTION}'
   uci set wireless.\${iface}.key='${WIFI_KEY}'
   uci set wireless.\${iface}.ieee80211w='${IEEE80211W}'
-  uci set wireless.\${iface}.ieee80211r='1'
-  uci set wireless.\${iface}.mobility_domain='${MOBILITY_DOMAIN}'
-  uci set wireless.\${iface}.ft_over_ds='${FT_OVER_DS}'
-  uci set wireless.\${iface}.ft_psk_generate_local='0'
-  uci set wireless.\${iface}.pmk_r1_push='1'
+  uci set wireless.\${iface}.ieee80211r='0'
+  uci -q delete wireless.\${iface}.mobility_domain || true
+  uci -q delete wireless.\${iface}.ft_over_ds || true
+  uci -q delete wireless.\${iface}.ft_psk_generate_local || true
+  uci -q delete wireless.\${iface}.pmk_r1_push || true
   uci set wireless.\${iface}.ieee80211k='1'
   uci set wireless.\${iface}.rrm_neighbor_report='1'
   uci set wireless.\${iface}.rrm_beacon_report='1'
