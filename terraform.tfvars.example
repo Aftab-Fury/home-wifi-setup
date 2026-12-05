@@ -13,7 +13,7 @@ timezone_posix = "IST-5:30"
 network_gateway = "192.168.2.1"
 network_dns     = "192.168.2.1"
 bridge_ports    = ["lan1", "lan2", "lan3", "lan4", "wan"]
-packet_steering = true
+packet_steering = false
 
 wifi = {
   ssid            = "MyHomeWiFi"

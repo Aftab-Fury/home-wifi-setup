@@ -137,7 +137,8 @@ for iface in default_radio0 default_radio1; do
   uci set wireless.\${iface}.ieee80211r='1'
   uci set wireless.\${iface}.mobility_domain='${MOBILITY_DOMAIN}'
   uci set wireless.\${iface}.ft_over_ds='${FT_OVER_DS}'
-  uci set wireless.\${iface}.ft_psk_generate_local='1'
+  uci set wireless.\${iface}.ft_psk_generate_local='0'
+  uci set wireless.\${iface}.pmk_r1_push='1'
   uci set wireless.\${iface}.ieee80211k='1'
   uci set wireless.\${iface}.rrm_neighbor_report='1'
   uci set wireless.\${iface}.rrm_beacon_report='1'
@@ -163,6 +164,7 @@ uci set usteer.@usteer[0].roam_trigger_snr='${ROAM_TRIG}'
 uci set usteer.@usteer[0].signal_diff_threshold='${SIG_DIFF}'
 uci set usteer.@usteer[0].band_steering_interval='${BS_INT}'
 uci set usteer.@usteer[0].band_steering_min_snr='${BS_SNR}'
+uci set usteer.@usteer[0].aggressiveness='1'
 
 USTEER_CHANGED=\$(uci changes usteer)
 if [ -n "\$USTEER_CHANGED" ]; then
@@ -197,6 +199,12 @@ if [ '${LED_EN}' = '1' ]; then
   /etc/init.d/cron enable
   /etc/init.d/cron restart
 fi
+
+# 7. Remove legacy manual IRQ workaround if present (handled natively in 6.18.64 kernel via PR #26461/#26741/#26253)
+if [ -f /etc/rc.local ]; then
+  sed -i '/jidu-irq-balance/d' /etc/rc.local
+fi
+rm -f /usr/sbin/jidu-irq-balance.sh
 
 sync
 echo "[+] ${AP_HOST} (${AP_IP}) converged."

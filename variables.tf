@@ -50,9 +50,9 @@ variable "bridge_ports" {
 }
 
 variable "packet_steering" {
-  description = "Enable OpenWrt multi-core packet steering."
+  description = "Enable OpenWrt software RPS packet steering (disabled by default on IPQ95xx so EDMA hardware RSS + per-core IRQ pinning handles load)."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "wifi" {
