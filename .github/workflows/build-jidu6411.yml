@@ -44,15 +44,12 @@ jobs:
           git config --global user.name "ci"
           git config --global user.email "ci@localhost"
 
-          # shortcut: pinned to the main commit the fleet runs (r0-15df7fc); PR 26498 no longer applies to newer main. Bump once the PR is rebased or merged.
-          OPENWRT_REF=15df7fcd242532da47172358bcab226228919ca2
-          git init -q openwrt
+          git clone --depth 1 --branch main https://github.com/openwrt/openwrt.git openwrt
           cd openwrt
-          git fetch -q --depth 1 https://github.com/openwrt/openwrt.git "$OPENWRT_REF"
-          git checkout -q FETCH_HEAD
 
           # 1. Apply JioRouter AX6000 (JIDU6411) device support (PR #26498) + enable q6_region for 2.4G WCSS
-          curl -fsSL "https://github.com/openwrt/openwrt/pull/26498.patch" | git apply
+          # Skip the PR's uboot-tools PKG_RELEASE bump: it is cosmetic and conflicts whenever main bumps it too
+          curl -fsSL "https://github.com/openwrt/openwrt/pull/26498.patch" | git apply --exclude=package/boot/uboot-tools/Makefile
           cat << 'EOF' >> target/linux/qualcommbe/dts/ipq9554-jiorouter-ax6000-jidu6j11.dtsi
 
           &q6_region {
