@@ -9,7 +9,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 360 # GitHub-hosted max; a cold-cache build (e.g. a fresh fork) can exceed 5 h
 
     steps:
       - name: Checkout repository
@@ -130,6 +130,9 @@ jobs:
           CONFIG_PACKAGE_ethtool=y
           CONFIG_PACKAGE_iperf3=y
           CONFIG_PACKAGE_ip-full=y
+          # Android USB tethering (RNDIS on older phones, NCM on newer) as backup uplink
+          CONFIG_PACKAGE_kmod-usb-net-rndis=y
+          CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
           EOF
           make defconfig
 
