@@ -52,7 +52,8 @@ jobs:
 
           # 1. Apply JioRouter AX6000 (JIDU6411) device support (PR #26498) + enable q6_region for 2.4G WCSS
           # Skip the PR's uboot-tools PKG_RELEASE bump: it is cosmetic and conflicts whenever main bumps it too
-          curl -fsSL "https://github.com/openwrt/openwrt/pull/26498.patch" | git apply --exclude=package/boot/uboot-tools/Makefile
+          # #26498 pinned to its 2026-11-26 head (727ed79): later pushes split the shared jidu6j11 BDF package per model
+          curl -fsSL "https://github.com/openwrt/openwrt/commit/727ed7916a1df588a5a325119e837fec5483c062.patch" | git apply --exclude=package/boot/uboot-tools/Makefile
           cat << 'EOF' >> target/linux/qualcommbe/dts/ipq9554-jiorouter-ax6000-jidu6j11.dtsi
 
           &q6_region {
