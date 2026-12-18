@@ -70,8 +70,9 @@ jobs:
           # 3. EDMA Tx queue wake (#26461), EDMA Rx IRQ spread (#26741), QCN9074 PCI MSI spread (#26253)
           curl -fsSL "https://github.com/openwrt/openwrt/pull/26461.patch" | git apply
           curl -fsSL "https://github.com/openwrt/openwrt/pull/26741.patch" | git apply
-          curl -fsSL "https://github.com/openwrt/openwrt/pull/26253.patch" \
-            | git apply --include='package/kernel/mac80211/patches/ath11k/*'
+          # #26253 pinned to its 2026-10-28 head (ae49ba3): it was force-pushed on 11-29 with patches that clash with SahilB69's 954
+          curl -fsSL "https://raw.githubusercontent.com/openwrt/openwrt/ae49ba3dd487c611708f66eae8500e60e0042038/package/kernel/mac80211/patches/ath11k/959-wifi-ath11k-spread-the-PCI-DP-ring-interrupts-over-the-CPUs.patch" \
+            -o package/kernel/mac80211/patches/ath11k/959-wifi-ath11k-spread-the-PCI-DP-ring-interrupts-over-the-CPUs.patch
 
           # 4. Phase 1: qcom_ppe L2 hardware switchdev (from VIKINGYFY/immortalwrt, L2-only + local 0693 fix)
           VIK_BASE="https://raw.githubusercontent.com/VIKINGYFY/immortalwrt/b277ac8f4b6da2486cc987b76081ae333afbb6e3/target/linux/qualcommbe/patches-6.18"
