@@ -44,8 +44,11 @@ jobs:
           git config --global user.name "ci"
           git config --global user.email "ci@localhost"
 
-          git clone --depth 1 --branch main https://github.com/openwrt/openwrt.git openwrt
+          # shortcut: all sources pinned to the 2026-11-26 state of the last green build (fleet runs r0-15df7fc); main and the patch repos have since moved. Bump them together.
+          git init -q openwrt
           cd openwrt
+          git fetch -q --depth 1 https://github.com/openwrt/openwrt.git 15df7fcd242532da47172358bcab226228919ca2
+          git checkout -q FETCH_HEAD
 
           # 1. Apply JioRouter AX6000 (JIDU6411) device support (PR #26498) + enable q6_region for 2.4G WCSS
           # Skip the PR's uboot-tools PKG_RELEASE bump: it is cosmetic and conflicts whenever main bumps it too
@@ -59,9 +62,9 @@ jobs:
 
           # 2. Add JIDU6J11 IPQ9574 BDF and ath11k external IRQ idempotency fix
           mkdir -p package/firmware/ipq-wifi/src package/kernel/mac80211/patches/ath11k
-          curl -fsSL "https://raw.githubusercontent.com/SahilB69/jidu6j11-openwrt/main/bdf/board-jiorouter_ax6000-jidu6j11.ipq9574" \
+          curl -fsSL "https://raw.githubusercontent.com/SahilB69/jidu6j11-openwrt/787ef3090dfdaf023332ce093e7697fc0225ee6e/bdf/board-jiorouter_ax6000-jidu6j11.ipq9574" \
             -o package/firmware/ipq-wifi/src/board-jiorouter_ax6000-jidu6j11.ipq9574
-          curl -fsSL "https://raw.githubusercontent.com/SahilB69/jidu6j11-openwrt/main/patches/ath11k/954-wifi-ath11k-make-external-IRQ-control-idempotent.patch" \
+          curl -fsSL "https://raw.githubusercontent.com/SahilB69/jidu6j11-openwrt/787ef3090dfdaf023332ce093e7697fc0225ee6e/patches/ath11k/954-wifi-ath11k-make-external-IRQ-control-idempotent.patch" \
             -o package/kernel/mac80211/patches/ath11k/954-wifi-ath11k-make-external-IRQ-control-idempotent.patch
 
           # 3. EDMA Tx queue wake (#26461), EDMA Rx IRQ spread (#26741), QCN9074 PCI MSI spread (#26253)
@@ -71,7 +74,7 @@ jobs:
             | git apply --include='package/kernel/mac80211/patches/ath11k/*'
 
           # 4. Phase 1: qcom_ppe L2 hardware switchdev (from VIKINGYFY/immortalwrt, L2-only + local 0693 fix)
-          VIK_BASE="https://raw.githubusercontent.com/VIKINGYFY/immortalwrt/owrt/target/linux/qualcommbe/patches-6.18"
+          VIK_BASE="https://raw.githubusercontent.com/VIKINGYFY/immortalwrt/b277ac8f4b6da2486cc987b76081ae333afbb6e3/target/linux/qualcommbe/patches-6.18"
           for p in \
             0500-02-net-ppe-bridge-membership.patch \
             0501-net-ethernet-qualcomm-ppe-handle-fdb-events.patch \
