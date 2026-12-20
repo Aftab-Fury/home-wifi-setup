@@ -139,6 +139,12 @@ jobs:
           # Android USB tethering (RNDIS on older phones, NCM on newer) as backup uplink
           CONFIG_PACKAGE_kmod-usb-net-rndis=y
           CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
+          # WireGuard for a Cloudflare WARP uplink; the custom kernel can't use repo kmods
+          CONFIG_PACKAGE_kmod-wireguard=y
+          CONFIG_PACKAGE_wireguard-tools=y
+          # UPnP is installed on the router; built in so a sysupgrade keeps it
+          CONFIG_PACKAGE_miniupnpd-nftables=y
+          CONFIG_PACKAGE_luci-app-upnp=y
           EOF
           make defconfig
 
