@@ -145,6 +145,14 @@ jobs:
           # UPnP is installed on the router; built in so a sysupgrade keeps it
           CONFIG_PACKAGE_miniupnpd-nftables=y
           CONFIG_PACKAGE_luci-app-upnp=y
+          # USB SSD as a NAS: UAS storage, exFAT/NTFS, auto-mount, SMB for PCs/phones, DLNA for TVs
+          CONFIG_PACKAGE_kmod-usb-storage=y
+          CONFIG_PACKAGE_kmod-usb-storage-uas=y
+          CONFIG_PACKAGE_kmod-fs-exfat=y
+          CONFIG_PACKAGE_kmod-fs-ntfs3=y
+          CONFIG_PACKAGE_block-mount=y
+          CONFIG_PACKAGE_luci-app-ksmbd=y
+          CONFIG_PACKAGE_luci-app-minidlna=y
           EOF
           make defconfig
 
